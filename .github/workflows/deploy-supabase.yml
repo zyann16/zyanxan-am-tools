@@ -1,0 +1,52 @@
+name: Deploy Supabase Functions
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "supabase/**"
+      - ".github/workflows/deploy-supabase.yml"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Set Supabase secrets
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          GENCIPTA_API_KEY: ${{ secrets.GENCIPTA_API_KEY }}
+        run: |
+          set -e
+          ENV_FILE="$RUNNER_TEMP/supabase.env"
+          trap 'rm -f "$ENV_FILE"' EXIT
+
+          printf '%s\n' \
+            "SUPABASE_URL=$SUPABASE_URL" \
+            "SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY" \
+            "GENCIPTA_API_KEY=$GENCIPTA_API_KEY" > "$ENV_FILE"
+
+          supabase secrets set \
+            --env-file "$ENV_FILE" \
+            --project-ref "$SUPABASE_PROJECT_REF"
+
+      - name: Deploy GenCipta function
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: |
+          supabase functions deploy gencipta \
+            --project-ref "$SUPABASE_PROJECT_REF"
