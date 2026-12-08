@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7d84a"><meta name="description" content="ZYANXAN AM TOOLS — kumpulan tools gratis dengan desain Neo-Brutalism.">
+  <title>ZYANXAN AM TOOLS</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="splashScreen" class="splash-screen" aria-label="Memuat website">
+    <div class="splash-card">
+      <div class="splash-mark">Z<span>✳</span></div>
+      <p class="splash-kicker">WELCOME TO</p>
+      <h1>ZYANXAN<br><span>AM TOOLS</span></h1>
+      <div class="splash-track"><i></i></div>
+      <p id="splashStatus" class="splash-status">MENYIAPKAN TOOLS...</p>
+    </div>
+  </div>
+
+  <section id="authScreen" class="auth-screen hidden" aria-label="Autentikasi akun">
+    <div class="auth-brand"><div class="splash-mark">Z<span>✳</span></div><p class="auth-kicker">WELCOME BACK TO</p><h1>ZYANXAN<br><span>AM TOOLS</span></h1><p class="auth-subtitle">Masuk atau buat akun untuk melanjutkan ke dashboard.</p></div>
+    <div class="auth-card">
+      <div class="auth-tabs"><button type="button" class="auth-tab active" id="authLoginTab">LOGIN</button><button type="button" class="auth-tab" id="authRegisterTab">DAFTAR</button></div>
+      <form id="loginForm" class="auth-form"><label>Username<input id="loginUsername" autocomplete="username" minlength="3" maxlength="24" required placeholder="Masukkan username"></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Masukkan password"></label><button class="black-btn full" type="submit">LOGIN KE DASHBOARD →</button><button class="auth-text-btn" id="showForgot" type="button">Lupa password?</button></form>
+      <form id="registerForm" class="auth-form hidden"><label>Username<input id="registerUsername" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required placeholder="3–24 huruf, angka, underscore"></label><label>Email pemulihan<input id="registerEmail" type="email" autocomplete="email" required placeholder="Email aktif kamu"></label><label>Password<input id="registerPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Minimal 8 karakter"></label><label>Ulangi password<input id="registerPassword2" type="password" autocomplete="new-password" minlength="8" required placeholder="Ulangi password"></label><button class="yellow-btn full" type="submit">BUAT AKUN →</button><p class="auth-note">Email hanya digunakan untuk verifikasi dan pemulihan akun. Login tetap memakai username.</p></form>
+      <form id="forgotForm" class="auth-form hidden"><p class="auth-note">Masukkan username. Tautan pemulihan akan dikirim ke email yang terdaftar pada akun tersebut.</p><label>Username<input id="forgotUsername" autocomplete="username" required placeholder="Username akun"></label><button class="black-btn full" type="submit">KIRIM LINK PEMULIHAN →</button><button class="auth-text-btn" id="backToLogin" type="button">Kembali ke login</button></form>
+      <form id="recoveryForm" class="auth-form hidden"><p class="auth-note">Buat password baru untuk akun kamu.</p><label>Password baru<input id="recoveryPassword" type="password" minlength="8" required placeholder="Minimal 8 karakter"></label><label>Ulangi password<input id="recoveryPassword2" type="password" minlength="8" required placeholder="Ulangi password"></label><button class="yellow-btn full" type="submit">SIMPAN PASSWORD BARU</button></form>
+      <p id="authStatus" class="auth-status" role="status"></p>
+    </div>
+    <p class="auth-foot">ZYANXAN AM TOOLS • SECURE ACCOUNT</p>
+  </section>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark">ZX</span><span>ZYANXAN<br><b>AM TOOLS</b></span></a>
+      <div class="side-label">MENU UTAMA</div>
+      <nav>
+        <a class="nav-link active" href="#dashboard" data-page="dashboard">▦ <span>Dashboard</span></a>
+        <div class="side-label">FITUR</div>
+        <a class="nav-link" href="#alight" data-page="alight">✦ <span>AM Prem</span></a>
+        <a class="nav-link" href="#capcut" data-page="capcut">▣ <span>CapCut</span></a>
+        <a class="nav-link" href="#converter" data-page="converter">⇄ <span>Converter</span></a>
+        <a class="nav-link" href="#hd-foto" data-page="hd-foto">▧ <span>HD Foto</span><i>FREE</i></a>
+        <a class="nav-link" href="#hd-video" data-page="hd-video">▶ <span>HD Video</span><i>FREE</i></a>
+        <a class="nav-link" href="#ai" data-page="ai">✳ <span>AI ZYANXAN</span></a>
+        <div class="side-label">AKUN</div>
+        <a class="nav-link" href="#chat" data-page="chat">▤ <span>Global Chat</span></a>
+        <a class="nav-link" href="#profile" data-page="profile">◉ <span>Profile</span></a>
+        <div class="side-label">LAINNYA</div>
+        <a class="nav-link" href="#owner" data-page="owner" id="ownerNav" hidden>♛ <span>Menu Owner</span></a>
+        <a class="nav-link" href="#announcement" data-page="announcement">▣ <span>Pengumuman</span></a>
+        <a class="nav-link" href="#request" data-page="request">✉ <span>Request Fitur</span></a>
+        <a class="nav-link" href="#contact" data-page="contact">↗ <span>Hubungi Owner</span></a>
+      </nav>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>TOOLS GRATIS • V1</span></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button id="menuBtn" class="icon-btn" aria-label="Buka menu">☰</button><div><small>WORKSPACE / <span id="pageName">DASHBOARD</span></small><b>ZYANXAN AM TOOLS</b></div><div class="top-actions"><button id="logoutBtn" class="outline-btn" type="button">LOGOUT</button><span id="topRole" class="role-pill">USER</span></div></header>
+      <div id="announcementBar" class="announcement-bar" hidden></div>
+      <section class="page active-page" id="dashboard">
+        <div class="hero-banner"><div><span class="sticker">100% FREE ACCESS</span><p class="eyebrow">WELCOME TO THE WORKSPACE</p><h1>TOOLS GRATIS.<br><span>TANPA RIBET.</span></h1><p>Semua kebutuhan Alight Motion dan tools kreatif dalam satu tempat.</p><a class="yellow-btn" href="#alight" data-go="alight">MULAI SEKARANG ↗</a></div><div class="hero-shape"><div class="shape-star">✳</div><div class="shape-box">ZX<br>TOOLS</div><div class="shape-tag">NO<br>PAYWALL</div></div></div>
+        <div class="section-head"><div><p class="eyebrow">EXPLORE</p><h2>TOOLS PILIHAN</h2></div><span class="tag">FREE FOREVER*</span></div>
+        <div class="tool-grid">
+          <a class="tool-card yellow" href="#alight" data-go="alight"><span class="card-icon">✦</span><small>MAIN TOOL</small><h3>ALIGHT<br>MOTION</h3><p>Magic Link, preset, dan utilitas AM.</p><b>BUKA TOOL ↗</b></a>
+          <a class="tool-card pink" href="#hd-foto" data-go="hd-foto"><span class="card-icon">▧</span><small>IMAGE</small><h3>HD<br>FOTO</h3><p>Ruang peningkatan kualitas foto.</p><b>BUKA TOOL ↗</b></a>
+          <a class="tool-card blue" href="#hd-video" data-go="hd-video"><span class="card-icon">▶</span><small>VIDEO</small><h3>HD<br>VIDEO</h3><p>Ruang peningkatan kualitas video.</p><b>BUKA TOOL ↗</b></a>
+          <a class="tool-card green" href="#ai" data-go="ai"><span class="card-icon">✳</span><small>ARTIFICIAL INTELLIGENCE</small><h3>AI<br>ZYANXAN</h3><p>Asisten AI untuk kebutuhan kreatif.</p><b>BUKA TOOL ↗</b></a>
+        </div>
+        <div class="notice-card"><b>CATATAN LAYANAN</b><p>Website ini tidak mengenakan biaya langganan. Ketersediaan tiap alat bergantung pada API gratis yang aktif dan kuota penyedia layanan. Kami tidak akan menyebut fitur berbayar sebagai fitur gratis.</p></div>
+      </section>
+      <section class="page" id="alight"><div class="page-heading"><p class="eyebrow">MAIN FEATURE / 01</p><h1>ALIGHT <span>MOTION</span></h1><p>AM Premium menggunakan GenCipta API untuk mengirim email verifikasi dan mengaktifkan premium.</p></div>
+        <div class="feature-grid">
+        <article class="feature-panel yellow-panel"><span class="panel-number">01 / GENCIPTA</span><h2>AM GENERATOR</h2><p>Alur verifikasi email dua langkah melalui GenCipta.</p><label>Email Alight Motion<input id="genciptaAmEmail" type="email" placeholder="email@example.com"></label><button class="black-btn full" id="genciptaAmSend">KIRIM VERIFIKASI →</button><label>Verification Link / OOB Code<input id="genciptaAmLink" type="text" placeholder="Tempel tautan atau kode verifikasi"></label><button class="black-btn full" id="genciptaAmVerify">VERIFIKASI AM PREM</button><div id="genciptaAmStatus" class="status-box">API GenCipta siap setelah API key dipasang di Vercel.</div></article><article class="feature-panel"><span class="panel-number">02 / PRESET</span><h2>PRESET & XML</h2><div class="integration-item"><b>SAIRIHOST API</b><p>Ambil informasi preset Alight Motion dari share link.</p><a href="https://github.com/search?q=SairiHost+Alight+Motion+API&type=repositories" target="_blank" rel="noreferrer">LIHAT REFERENSI ↗</a></div><div class="integration-item"><b>ALIGHT MOTION API GITHUB</b><p>Dokumentasi dan referensi integrasi pihak ketiga.</p><a href="https://github.com/search?q=Alight+Motion+API&type=repositories" target="_blank" rel="noreferrer">CARI DI GITHUB ↗</a></div><div class="integration-item"><b>ZAPI ALIGHT MOTION</b><p>Pencarian preset dan konversi gambar ke XML. Endpoint perlu dikonfirmasi sebelum diaktifkan.</p><a href="https://github.com/search?q=Zapi+Alight+Motion&type=repositories" target="_blank" rel="noreferrer">CARI REFERENSI ↗</a></div></article></div>
+      </section>
+      <section class="page" id="capcut">
+        <div class="page-heading"><p class="eyebrow">VIDEO WORKSPACE / GENCIPTA</p><h1>CAP<span>CUT</span></h1><p>Kelola akun, cari template, dan lihat detail template CapCut melalui GenCipta API.</p></div>
+        <div class="feature-grid">
+          <article class="feature-panel yellow-panel"><span class="panel-number">01 / ACCOUNT</span><h2>REGISTER</h2><label>Email<input id="capcutEmail" type="email" placeholder="email@example.com"></label><label>Password<input id="capcutPassword" type="password" minlength="8" placeholder="Password akun"></label><label>Kode verifikasi<input id="capcutCode" type="text" placeholder="Kode dari email"></label><button class="black-btn full" id="capcutSendCode">KIRIM KODE EMAIL →</button><button class="black-btn full" id="capcutRegister">DAFTAR AKUN</button><div id="capcutRegisterStatus" class="status-box">Gunakan email milik sendiri. API key disimpan di server.</div></article>
+          <article class="feature-panel"><span class="panel-number">02 / ACCOUNT</span><h2>LOGIN</h2><label>Email<input id="capcutLoginEmail" type="email" placeholder="email@example.com"></label><label>Password<input id="capcutLoginPassword" type="password" placeholder="Password akun"></label><button class="black-btn full" id="capcutLogin">LOGIN CAPCUT →</button><label>Session ID<input id="capcutSession" type="text" placeholder="Session ID (disimpan privat di halaman ini)"></label><button class="outline-btn full" id="capcutAccount">CEK ACCOUNT</button><div id="capcutAccountStatus" class="status-box">Informasi sesi hanya ditampilkan pada perangkat ini.</div></article>
+          <article class="feature-panel wide"><span class="panel-number">03 / TEMPLATE</span><h2>CARI TEMPLATE</h2><div class="inline-form"><input id="capcutKeyword" type="search" placeholder="Cari template CapCut..."><button class="black-btn" id="capcutSearch">CARI ↗</button></div><div id="capcutResults" class="integration-list"><p>Masukkan kata kunci untuk mencari template.</p></div><div id="capcutTemplateStatus" class="status-box">Pilih template dari hasil pencarian untuk melihat detail.</div></article>
+        </div>
+      </section>
+      <section class="page" id="converter">
+        <div class="page-heading"><p class="eyebrow">FILE WORKSPACE / GENCIPTA</p><h1>CON<span>VERTER</span></h1><p>Konversi gambar dan halaman PDF melalui GenCipta API.</p></div>
+        <div class="feature-grid">
+          <article class="feature-panel yellow-panel"><span class="panel-number">01 / IMAGE</span><h2>IMAGE CONVERTER</h2><label>Pilih gambar<input id="converterImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,image/tiff"></label><label>Format hasil<select id="converterImageFormat"><option value="png">PNG</option><option value="jpeg">JPEG</option><option value="webp">WEBP</option></select></label><label>Kualitas (1–100)<input id="converterImageQuality" type="number" min="1" max="100" value="90"></label><button class="black-btn full" id="converterImageRun">KONVERSI GAMBAR →</button><div id="converterImageStatus" class="status-box">Format gambar yang didukung: PNG, JPEG, WebP, GIF, BMP, TIFF.</div></article>
+          <article class="feature-panel"><span class="panel-number">02 / PDF</span><h2>PDF PAGE CONVERTER</h2><label>Pilih PDF<input id="converterPdfFile" type="file" accept="application/pdf"></label><label>Nomor halaman<input id="converterPdfPage" type="number" min="1" value="1"></label><label>Format hasil<select id="converterPdfFormat"><option value="png">PNG</option><option value="jpeg">JPEG</option><option value="webp">WEBP</option></select></label><button class="black-btn full" id="converterPdfRun">KONVERSI HALAMAN →</button><div id="converterPdfStatus" class="status-box">Maksimal ukuran file dan jumlah halaman mengikuti batas penyedia API.</div></article>
+        </div>
+        <div class="notice-card"><b>BATAS API</b><p>Dokumentasi GenCipta mencantumkan batas upload 20 MB, maksimal 40 megapiksel untuk gambar, dan maksimal 100 halaman untuk PDF.</p></div>
+      </section>
+      <section class="page" id="hd-foto"><div class="page-heading"><p class="eyebrow">IMAGE WORKSPACE / GENCIPTA</p><h1>HD <span>FOTO</span></h1><p>Unblur dan peningkatan resolusi foto melalui GenCipta API.</p></div><div class="feature-grid"><article class="feature-panel yellow-panel"><span class="panel-number">01 / IMAGE UPSCALE</span><h2>UNBLUR & UPSCALE</h2><label>URL foto publik<input id="hdFotoUrl" type="url" placeholder="https://example.com/foto.jpg"></label><p>GenCipta mendokumentasikan fitur Unblur / Upscale dengan parameter URL dan proses asynchronous. Gunakan URL gambar yang dapat diakses publik.</p><button class="black-btn full" id="hdFotoRun" disabled>MENUNGGU KONFIRMASI ENDPOINT</button><div id="hdFotoStatus" class="status-box">Endpoint spesifik Unblur/Upscale belum dapat dipastikan dari contoh dokumentasi publik yang tersedia. Fitur tidak akan mengirim request ke URL tebakan.</div></article></div></section>
+      <section class="page" id="hd-video"><div class="page-heading"><p class="eyebrow">VIDEO WORKSPACE / 03</p><h1>HD <span>VIDEO</span></h1><p>Modul peningkatan kualitas video.</p></div><div class="empty-tool"><div class="big-icon">▶</div><h2>VIDEO UPSCALER</h2><p>Modul siap dikembangkan. Pemrosesan video HD membutuhkan layanan dengan kuota gratis yang jelas; endpoint berbayar tidak akan digunakan.</p><span class="tag orange">MENUNGGU API GRATIS</span></div></section>
+      <section class="page" id="ai">
+        <div class="page-heading"><p class="eyebrow">AI WORKSPACE / 04</p><h1>AI <span>ZYANXAN</span></h1><p>Asisten AI hybrid untuk percakapan umum dan panduan website ZYANXAN AM TOOLS.</p></div>
+        <div class="ai-workspace">
+          <div class="ai-toolbar"><div><b>✳ ZYANXAN AI</b><small>GENCIPTA • GROQ AI</small></div><button type="button" id="aiClearBtn" class="outline-btn">CHAT BARU ↻</button></div>
+          <div class="ai-mode-switch" role="group" aria-label="Mode AI"><button type="button" class="ai-mode active" data-ai-mode="chat">AI CHAT</button><button type="button" class="ai-mode" data-ai-mode="website">WEBSITE ASSISTANT</button></div>
+          <div id="aiModeDescription" class="ai-mode-description">Tanyakan apa saja dan diskusikan ide dengan ZYANXAN AI.</div>
+          <div id="aiMessages" class="ai-messages" aria-live="polite"><article class="ai-message assistant"><b>ZYANXAN AI</b><p>Halo! Aku ZYANXAN AI. Pilih mode AI Chat atau Website Assistant, lalu tulis pertanyaanmu.</p></article></div>
+          <form id="aiChatForm" class="ai-chat-form"><textarea id="aiInput" maxlength="2000" rows="2" placeholder="Tulis pesan untuk ZYANXAN AI..." required></textarea><button id="aiSendBtn" class="black-btn" type="submit">KIRIM ↗</button></form>
+          <p class="ai-disclaimer">Jawaban AI dapat keliru. Jangan kirim password, API Key, atau data rahasia. Riwayat chat hanya disimpan sementara di halaman ini.</p>
+        </div>
+      </section>
+      <section class="page" id="chat"><div class="page-heading"><p class="eyebrow">COMMUNITY / 05</p><h1>GLOBAL <span>CHAT</span></h1><p>Ngobrol dengan pengguna lain secara realtime.</p></div><div class="chat-panel"><div class="chat-top"><b>PUBLIC LOBBY</b><span id="chatConnection" class="tag">MENYAMBUNG...</span></div><div id="chatMessages" class="chat-messages"><div class="chat-empty">Memuat ruang obrolan...</div></div><form id="chatForm" class="chat-form"><input id="chatMessage" maxlength="500" placeholder="Tulis pesan..." required><button class="black-btn">KIRIM ↗</button></form><p class="tiny">Kamu masuk otomatis sebagai pengguna. Pesan maksimal 500 karakter.</p></div></section>
+      <section class="page" id="profile"><div class="page-heading"><p class="eyebrow">ACCOUNT / 06</p><h1>MY <span>PROFILE</span></h1><p>Atur identitas akun dan status premium.</p></div><div class="profile-panel"><div class="profile-avatar" id="profileAvatar">?</div><div class="profile-fields"><label>Username<input id="profileUsername" maxlength="24" placeholder="username"></label><label>Upload foto profil<input id="profileAvatarFile" type="file" accept="image/png,image/jpeg,image/webp"></label><label>Atau URL foto (opsional)<input id="profileAvatarUrl" type="url" placeholder="https://..."></label><button id="saveProfile" class="yellow-btn">SIMPAN PROFILE</button></div><div class="profile-meta"><span>ROLE</span><b id="profileRole">GUEST</b><span>STATUS</span><b id="profilePremium">FREE USER</b><span>ID SESSION</span><b id="profileEmail">Membuat sesi...</b></div></div></section>
+      <section class="page" id="announcement"><div class="page-heading"><p class="eyebrow">UPDATES / 07</p><h1>PENGU<span>UMUMAN</span></h1><p>Informasi terbaru dari pengelola website.</p></div><div id="announcementList" class="announcement-list"><article class="notice-card">Belum ada pengumuman.</article></div></section>
+      <section class="page" id="request"><div class="page-heading"><p class="eyebrow">COMMUNITY INPUT / 08</p><h1>REQUEST <span>FITUR</span></h1><p>Kirim ide fitur yang ingin kamu tambahkan.</p></div><div class="request-panel"><label>Nama fitur<input id="requestTitle" maxlength="80" placeholder="Contoh: Image to XML"></label><label>Deskripsi<textarea id="requestDescription" maxlength="1000" rows="5" placeholder="Jelaskan fitur yang kamu inginkan..."></textarea></label><button id="sendRequest" class="yellow-btn">KIRIM REQUEST ↗</button><div id="myRequests" class="my-requests"></div></div></section>
+      <section class="page" id="contact"><div class="page-heading"><p class="eyebrow">CONTACT / 09</p><h1>HUBUNGI <span>OWNER</span></h1><p>Hubungi pengelola untuk pertanyaan atau kerja sama.</p></div><div class="empty-tool"><div class="big-icon">↗</div><h2>OWNER CONTACT</h2><p id="ownerContactText">Kontak owner belum diatur.</p><a id="ownerContactLink" class="yellow-btn" href="#" hidden>HUBUNGI OWNER ↗</a></div></section>
+      <section class="page" id="owner"><div class="page-heading"><p class="eyebrow">RESTRICTED WORKSPACE</p><h1>OWNER <span>CONTROL</span></h1><p>Panel manajemen website. Akses berdasarkan role di database.</p></div><div class="owner-grid">
+        <article class="owner-card" data-owner-only><h3>PENGUMUMAN</h3><label>Judul<input id="announcementTitle" maxlength="100"></label><label>Isi<textarea id="announcementBody" rows="3" maxlength="1000"></textarea></label><button id="saveAnnouncement" class="yellow-btn">SIMPAN PENGUMUMAN</button></article>
+        <article class="owner-card" data-owner-only><h3>SET BANNER</h3><label>URL gambar banner<input id="bannerUrl" type="url" placeholder="https://..."></label><button id="saveBanner" class="yellow-btn">SIMPAN BANNER</button></article>
+        <article class="owner-card" data-owner-only><h3>LIMIT HARIAN</h3><label>Limit penggunaan per user<input id="dailyLimit" type="number" min="1" max="1000" value="10"></label><button id="saveLimit" class="yellow-btn">SIMPAN LIMIT</button></article>
+        
+        <article class="owner-card" data-owner-only><h3>PREMIUM USER</h3><label>Username user<input id="premiumUsername" placeholder="username"></label><div class="button-row"><button id="grantPremium" class="yellow-btn">AKTIFKAN</button><button id="revokePremium" class="outline-btn">NONAKTIFKAN</button></div></article>
+        <article class="owner-card" data-owner-only><h3>KONTAK OWNER</h3><label>Link WhatsApp / Telegram<input id="contactUrl" type="url" placeholder="https://wa.me/..."></label><button id="saveContact" class="yellow-btn">SIMPAN KONTAK</button></article>
+        <article class="owner-card wide"><h3>MANAJEMEN USER</h3><div id="userManagement" class="admin-list">Data pengguna akan muncul di sini.</div></article>
+        <article class="owner-card wide"><h3>KELOLA REQUEST FITUR</h3><div id="requestManagement" class="admin-list">Belum ada request.</div></article>
+      </div></section>
+      <footer class="footer"><b>ZYANXAN AM TOOLS</b><span>NEO-BRUTALISM • FREE TOOLS</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="app.js"></script>
+</body></html>
