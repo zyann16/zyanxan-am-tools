@@ -122,7 +122,7 @@
     button.disabled=true;const idle=button.textContent;button.textContent='MENGONVERSI...';status.textContent='Mengunggah file ke GenCipta...';
     try{
       const form=new FormData();form.append('file',file,file.name);Object.entries(fields).forEach(([k,v])=>form.append(k,String(v)));
-      const res=await fetch(`/api/gencipta-converter?type=${encodeURIComponent(kind)}`,{method:'POST',headers:{'Authorization':`Bearer ${session.access_token}`},body:form});
+      const res=await fetch(`https://xihcwxflyjklddjtmdrv.supabase.co/functions/v1/gencipta-converter?type=${encodeURIComponent(kind)}`,{method:'POST',headers:{'apikey':window.SUPABASE_CONFIG.anonKey,'Authorization':`Bearer ${session.access_token}`},body:form});
       if(!res.ok){const err=await res.json().catch(()=>({}));throw new Error(err.message||err.error||`Konversi gagal (HTTP ${res.status}).`)}
       const blob=await res.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`zyanxan-converted.${fields.format||'png'}`;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);status.textContent='Konversi selesai. File hasil sudah diunduh.';toast('Konversi berhasil.');
     }catch(error){status.textContent=error.message;toast(error.message)}
