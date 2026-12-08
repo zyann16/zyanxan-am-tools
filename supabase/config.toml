@@ -2,3 +2,6 @@ project_id = "xihcwxflyjklddjtmdrv"
 
 [functions.gencipta]
 verify_jwt = false
+
+[functions.gencipta-converter]
+verify_jwt = false

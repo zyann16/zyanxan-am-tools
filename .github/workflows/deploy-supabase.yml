@@ -31,19 +31,19 @@ jobs:
           set -e
           ENV_FILE="$RUNNER_TEMP/gencipta.env"
           trap 'rm -f "$ENV_FILE"' EXIT
-
-          printf '%s\n' \
-            "GENCIPTA_API_KEY=$GENCIPTA_API_KEY" > "$ENV_FILE"
-
-          supabase secrets set \
-            --env-file "$ENV_FILE" \
-            --project-ref "$SUPABASE_PROJECT_REF" \
-            --yes
+          printf '%s\n' "GENCIPTA_API_KEY=$GENCIPTA_API_KEY" > "$ENV_FILE"
+          supabase secrets set --env-file "$ENV_FILE" --project-ref "$SUPABASE_PROJECT_REF" --yes
 
       - name: Deploy GenCipta function
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
-          supabase functions deploy gencipta \
-            --project-ref "$SUPABASE_PROJECT_REF"
+          supabase functions deploy gencipta --project-ref "$SUPABASE_PROJECT_REF"
+
+      - name: Deploy GenCipta Converter function
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: |
+          supabase functions deploy gencipta-converter --project-ref "$SUPABASE_PROJECT_REF"

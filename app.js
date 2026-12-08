@@ -99,7 +99,7 @@
     if(button){button.disabled=true;button.dataset.idle=idle;button.textContent='MEMPROSES...'}
     if(statusEl)statusEl.textContent='Menghubungi GenCipta API...';
     try{
-      const response=await fetch('/api/gencipta',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${session.access_token}`},body:JSON.stringify({action,payload})});
+      const response=await fetch('https://xihcwxflyjklddjtmdrv.supabase.co/functions/v1/gencipta',{method:'POST',headers:{'Content-Type':'application/json','apikey':window.SUPABASE_CONFIG.anonKey,'Authorization':`Bearer ${session.access_token}`},body:JSON.stringify({action,payload})});
       const data=await response.json().catch(()=>({}));
       if(!response.ok||data.success===false||data.status===false)throw new Error(data.message||data.error||`API gagal (HTTP ${response.status}).`);
       if(statusEl)statusEl.textContent=data.message||'Permintaan berhasil.';
